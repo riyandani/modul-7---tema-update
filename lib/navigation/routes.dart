@@ -4,8 +4,6 @@ import 'package:ppbl2026/navigation/SearchScreen.dart';
 import 'package:ppbl2026/navigation/detail.dart';
 import 'package:ppbl2026/navigation/nav_rail.dart';
 import 'package:ppbl2026/navigation/nav_sidebar.dart';
-import 'package:ppbl2026/navigation/nav_tab_bar.dart';
-import 'package:ppbl2026/navigation/nav_custom_menu.dart';
 import 'package:ppbl2026/navigation/second_screen.dart';
 import 'package:ppbl2026/navigation/third_screen.dart';
 
@@ -47,21 +45,6 @@ final GoRouter routeList = GoRouter(
       path: '/navrail',
       builder: (context, state){
         return NavRail();
-      }
-    ),
-
-    // New Navigation Routes
-    GoRoute(
-      path: '/tab-bar',
-      builder: (context, state) {
-        return const NavTabBar();
-      }
-    ),
-
-    GoRoute(
-      path: '/custom-menu',
-      builder: (context, state) {
-        return const NavCustomMenu();
       }
     ),
 

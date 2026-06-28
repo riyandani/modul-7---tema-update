@@ -15,71 +15,18 @@ class _GestureExampleState extends State<GestureExample> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Gesture Example")),
+      appBar: AppBar(title: const Text("Main Screen")),
       body: ListView.builder(
         padding: const EdgeInsets.all(8.0),
-        itemCount: 24, // Added 4 navigation items
+        itemCount: 20,
         itemBuilder: (context, index) {
-          // Navigation items at the top
-          if (index < 4) {
-            final navigationItems = [
-              {
-                'title': 'Tab Bar Navigation',
-                'route': '/tab-bar',
-                'icon': Icons.tab,
-                'color': Colors.blue
-              },
-              {
-                'title': 'Custom Menu Navigation',
-                'route': '/custom-menu',
-                'icon': Icons.menu,
-                'color': Colors.green
-              },
-              {
-                'title': 'Second Screen',
-                'route': '/second',
-                'icon': Icons.arrow_forward,
-                'color': Colors.orange
-              },
-              {
-                'title': 'Third Screen',
-                'route': '/third',
-                'icon': Icons.arrow_forward,
-                'color': Colors.purple
-              },
-            ];
-
-            final item = navigationItems[index];
-            return Card(
-              margin: const EdgeInsets.symmetric(vertical: 8.0),
-              elevation: 4,
-              child: ListTile(
-                leading: Icon(item['icon'] as IconData,
-                    color: item['color'] as Color, size: 28),
-                title: Text(
-                  item['title'] as String,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                  ),
-                ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () {
-                  context.push(item['route'] as String);
-                },
-              ),
-            );
-          }
-
-          // Original gesture items (photo list)
-          final photoIndex = index - 4;
           return Card(
             margin: const EdgeInsets.symmetric(vertical: 8.0),
             clipBehavior: Clip.antiAlias,
             child: GestureDetector(
               onVerticalDragEnd: (detail) {
                 setState(() {
-                  tappedIndex = photoIndex;
+                  tappedIndex = index;
                 });
               },
               onLongPress: () {
@@ -93,7 +40,7 @@ class _GestureExampleState extends State<GestureExample> {
               child: Column(
                 children: [
                   Image.network(
-                    'https://picsum.photos/id/${photoIndex + 10}/600/400',
+                    'https://picsum.photos/id/${index + 10}/600/400',
                     height: 200,
                     width: double.infinity,
                     fit: BoxFit.cover,
@@ -101,11 +48,11 @@ class _GestureExampleState extends State<GestureExample> {
                         const Icon(Icons.image_not_supported),
                   ),
                   ListTile(
-                    title: Text("Photo ${photoIndex + 1}",
+                    title: Text("Photo ${index + 1}",
                         style: Theme.of(context).textTheme.bodySmall),
                     subtitle: const Text("Source: Flutter CDN Example"),
                     trailing: Visibility(
-                      visible: tappedIndex == photoIndex,
+                      visible: tappedIndex == index,
                       child: const Icon(
                         Icons.delete,
                         color: Colors.pink,
@@ -116,6 +63,29 @@ class _GestureExampleState extends State<GestureExample> {
               ),
             ),
           );
+        },
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Main',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.image),
+            label: 'Photos',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.palette),
+            label: 'Theme',
+          ),
+        ],
+        onTap: (index) {
+          if (index == 1) {
+            context.push('/second');
+          } else if (index == 2) {
+            context.push('/third');
+          }
         },
       ),
     );
