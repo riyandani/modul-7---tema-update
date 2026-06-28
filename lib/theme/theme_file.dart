@@ -98,9 +98,31 @@ ThemeData lightTheme = ThemeData(
   ),
   textTheme: _buildLightTextTheme(),
   bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-    backgroundColor: Colors.lightBlue,
-    selectedItemColor: Colors.orange,
-    unselectedItemColor: Colors.white54,
+    backgroundColor: Colors.red,
+    selectedItemColor: Colors.white,
+    unselectedItemColor: Colors.white70,
+    elevation: 8.0,
+  ),
+  navigationBarTheme: NavigationBarThemeData(
+    backgroundColor: Colors.red,
+    indicatorColor: Colors.orange,
+    iconTheme: MaterialStateProperty.resolveWith((states) {
+      if (states.contains(MaterialState.selected)) {
+        return const IconThemeData(color: Colors.white);
+      }
+      return const IconThemeData(color: Colors.white70);
+    }),
+    labelTextStyle: MaterialStateProperty.resolveWith((states) {
+      if (states.contains(MaterialState.selected)) {
+        return const TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.bold,
+        );
+      }
+      return const TextStyle(
+        color: Colors.white70,
+      );
+    }),
   ),
 );
 
@@ -119,9 +141,31 @@ ThemeData darkTheme = ThemeData(
     backgroundColor: _darkGrayBackground,
   ),
   bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-    backgroundColor: _darkGrayBackground,
-    selectedItemColor: Colors.orange,
+    backgroundColor: Colors.redAccent,
+    selectedItemColor: Colors.white,
     unselectedItemColor: Colors.white70,
+    elevation: 8.0,
+  ),
+  navigationBarTheme: NavigationBarThemeData(
+    backgroundColor: Colors.redAccent,
+    indicatorColor: Colors.orange,
+    iconTheme: MaterialStateProperty.resolveWith((states) {
+      if (states.contains(MaterialState.selected)) {
+        return const IconThemeData(color: Colors.white);
+      }
+      return const IconThemeData(color: Colors.white70);
+    }),
+    labelTextStyle: MaterialStateProperty.resolveWith((states) {
+      if (states.contains(MaterialState.selected)) {
+        return const TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.bold,
+        );
+      }
+      return const TextStyle(
+        color: Colors.white70,
+      );
+    }),
   ),
   appBarTheme: const AppBarTheme(
     backgroundColor: _darkGrayBackground,
